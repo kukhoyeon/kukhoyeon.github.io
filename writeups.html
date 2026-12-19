@@ -1,0 +1,22 @@
+---
+layout: default
+title: Write-ups
+---
+<section class="band head">
+  <div class="wrap">
+    <h1>Write-ups</h1>
+    <p class="lead">One post per disclosed vulnerability: what was wrong, who was affected, how it was found and fixed.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    {% include example-note.html %}
+    {% if site.posts.size > 0 %}
+    <div class="cards">
+      {% for p in site.posts %}{% include post-card.html p=p %}{% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">No write-ups yet. The first ones go up once their fixes are public.</p>
+    {% endif %}
+  </div>
+</section>

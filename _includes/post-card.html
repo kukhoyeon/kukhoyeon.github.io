@@ -1,0 +1,10 @@
+{% assign p = include.p %}
+<a class="card" href="{{ p.url | relative_url }}">
+  <span class="card-top">
+    {% if p.cve %}<span class="idchip cve">{{ p.cve }}</span>{% else %}<span class="idchip">CVE pending</span>{% endif %}
+    {% include sev.html level=p.severity cvss=p.cvss %}
+  </span>
+  <span class="card-t">{{ p.title }}</span>
+  <span class="card-x">{{ p.summary | strip_html | truncate: 140 }}</span>
+  <span class="card-m">{{ p.project }} · {{ p.date | date: "%Y-%m-%d" }}</span>
+</a>

@@ -1,0 +1,32 @@
+# Site settings. Edit these, then push to the kukhoyeon.github.io repository.
+title: HoYeon Kuk
+tagline: Open-source vulnerability research
+description: >-
+  Write-ups and advisories from open-source vulnerability research and bug bounty work,
+  published after coordinated disclosure.
+author: HoYeon Kuk
+github_username: kukhoyeon
+url: "https://kukhoyeon.github.io"
+baseurl: ""
+lang: en
+timezone: Asia/Seoul
+
+# Plain .html addresses work on GitHub Pages and in any static preview.
+permalink: /posts/:title.html
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter_opts:
+    css_class: highlight
+
+# Set to true only when previewing with the sample data in tools/sample/.
+show_example_notice: false
+
+exclude:
+  - README.md
+  - tools/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/

@@ -1,0 +1,1 @@
+{% if include.level and include.level != "" %}<span class="sev sev-{{ include.level }}">{{ include.level | capitalize }}{% if include.cvss %} <b>{{ include.cvss }}</b>{% endif %}</span>{% endif %}

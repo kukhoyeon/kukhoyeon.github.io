@@ -1,0 +1,119 @@
+---
+layout: default
+body_class: home
+---
+{% assign total = site.data.findings | size %}
+{% assign cves = 0 %}{% assign ghsas = 0 %}{% assign fixed = 0 %}
+{% for f in site.data.findings %}
+  {% if f.cve and f.cve != "" %}{% assign cves = cves | plus: 1 %}{% endif %}
+  {% if f.ghsa and f.ghsa != "" %}{% assign ghsas = ghsas | plus: 1 %}{% endif %}
+  {% if f.status == "fixed" or f.status == "published" %}{% assign fixed = fixed | plus: 1 %}{% endif %}
+{% endfor %}
+
+<section class="band hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <p class="kicker">Open-source vulnerability research</p>
+      <h1>Finding bugs in open source, and disclosing them the right way.</h1>
+      <p class="lead">I'm {{ site.author }}, an Information Security student at Soongsil University. I look for security bugs in open-source software and bug bounty targets, report them privately, and write them up here once they are fixed.</p>
+      <p class="lead ko">숭실대학교 정보보호학과 · 오픈소스 취약점 연구와 버그바운티 기록</p>
+      <p class="cta">
+        <a class="btn pri" href="{{ '/writeups.html' | relative_url }}">Read write-ups</a>
+        <a class="btn" href="{{ '/findings.html' | relative_url }}">All findings</a>
+      </p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 440" role="img">
+        <defs>
+          <linearGradient id="g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s-card-a"/><stop offset="1" class="s-card-b"/></linearGradient>
+          <linearGradient id="g-gauge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3aa7c9"/><stop offset=".55" stop-color="#f2b233"/><stop offset="1" stop-color="#ff2e7e"/></linearGradient>
+        </defs>
+        <!-- back cards -->
+        <g transform="rotate(-9 260 220)"><rect class="c3" x="90" y="70" width="330" height="300" rx="22"/></g>
+        <g transform="rotate(-4 260 220)"><rect class="c2" x="96" y="62" width="330" height="300" rx="22"/></g>
+        <!-- shadow -->
+        <ellipse class="shadow" cx="272" cy="404" rx="190" ry="16"/>
+        <!-- front card -->
+        <g transform="translate(104 52)">
+          <rect class="c1" width="330" height="320" rx="22" fill="url(#g-card)"/>
+          <rect class="edge" x="1" y="1" width="328" height="318" rx="21"/>
+          <rect class="strip" width="330" height="64" rx="22"/>
+          <rect class="strip" y="40" width="330" height="24"/>
+          <text class="t-id" x="24" y="41">CVE-20__-_____</text>
+          <rect class="pill" x="244" y="20" width="64" height="26" rx="13"/>
+          <text class="t-pill" x="276" y="38" text-anchor="middle">HIGH</text>
+          <!-- gauge -->
+          <path class="g-track" d="M40 176 A70 70 0 0 1 180 176"/>
+          <path class="g-val" d="M40 176 A70 70 0 0 1 166.6 135"/>
+          <circle class="g-dot" cx="166.6" cy="135" r="8"/>
+          <text class="t-score" x="110" y="168" text-anchor="middle">7.5</text>
+          <text class="t-small" x="110" y="196" text-anchor="middle">CVSS</text>
+          <!-- text lines -->
+          <rect class="ln" x="206" y="98" width="100" height="10" rx="5"/>
+          <rect class="ln" x="206" y="120" width="76" height="10" rx="5"/>
+          <rect class="ln" x="206" y="142" width="92" height="10" rx="5"/>
+          <rect class="ln dim" x="206" y="164" width="58" height="10" rx="5"/>
+          <!-- disclosure track -->
+          <line class="trk" x1="40" y1="262" x2="290" y2="262"/>
+          <line class="trk on" x1="40" y1="262" x2="207" y2="262"/>
+          <circle class="nd on" cx="40" cy="262" r="10"/><circle class="nd on" cx="123" cy="262" r="10"/><circle class="nd on" cx="207" cy="262" r="10"/><circle class="nd" cx="290" cy="262" r="10"/>
+          <text class="t-small" x="40" y="294" text-anchor="middle">Found</text>
+          <text class="t-small" x="123" y="294" text-anchor="middle">Reported</text>
+          <text class="t-small" x="207" y="294" text-anchor="middle">Fixed</text>
+          <text class="t-small" x="290" y="294" text-anchor="middle">Public</text>
+        </g>
+        <!-- magnifier -->
+        <g transform="translate(372 278) rotate(-35)">
+          <rect class="mag-h" x="-9" y="52" width="18" height="74" rx="9"/>
+          <circle class="mag-r" cx="0" cy="0" r="54"/>
+          <circle class="mag-g" cx="0" cy="0" r="44"/>
+          <path class="mag-l" d="M-26 -18 A32 32 0 0 1 -6 -32"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band stats-band">
+  <div class="wrap">
+    {% include example-note.html %}
+    <div class="stats">
+      <div><b>{{ cves }}</b><span>CVEs assigned</span></div>
+      <div><b>{{ ghsas }}</b><span>GitHub advisories</span></div>
+      <div><b>{{ fixed }}</b><span>Fixed by maintainers</span></div>
+      <div><b>{{ total }}</b><span>Findings reported</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>How I disclose</h2>
+    <ol class="steps">
+      <li><b>Find</b><span>Reproduce on the latest public release, with a minimal proof of concept.</span></li>
+      <li><b>Report privately</b><span>Through the project's security policy, advisory form or bug bounty program.</span></li>
+      <li><b>Wait for the fix</b><span>Nothing is published while users are still exposed.</span></li>
+      <li><b>Publish</b><span>A write-up goes up here after the advisory or the agreed date.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <div class="sec-head"><h2>Latest write-ups</h2><a href="{{ '/writeups.html' | relative_url }}">All write-ups</a></div>
+    {% if site.posts.size > 0 %}
+    <div class="cards">
+      {% for p in site.posts limit: 3 %}{% include post-card.html p=p %}{% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">The first write-ups go up once their fixes are public.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Recent findings</h2><a href="{{ '/findings.html' | relative_url }}">Full table</a></div>
+    {% include findings-table.html limit=5 id="ft-home" %}
+  </div>
+</section>

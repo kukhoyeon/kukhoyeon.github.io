@@ -1,0 +1,15 @@
+# One entry per finding. Only add an entry once it is safe to make public
+# (fixed and disclosed, or past the agreed disclosure date).
+#
+# date:      disclosure / advisory date (YYYY-MM-DD)
+# project:   project name
+# url:       project homepage or repository (optional)
+# cve:       CVE ID, or leave empty while pending
+# ghsa:      GitHub advisory ID (optional)
+# severity:  critical | high | medium | low
+# cvss:      score (optional)
+# type:      short bug class, e.g. "Heap buffer overflow"
+# status:    reported | fixed | published
+# post:      write-up slug in _posts (optional), e.g. example-writeup
+
+[]

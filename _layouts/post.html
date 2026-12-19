@@ -1,0 +1,55 @@
+---
+layout: default
+---
+<article>
+  <header class="band post-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="{{ '/writeups.html' | relative_url }}">Write-ups</a> <span aria-hidden="true">/</span> {{ page.project }}</p>
+      <h1>{{ page.title }}</h1>
+      <div class="ids">
+        {% if page.cve %}<span class="idchip cve">{{ page.cve }}</span>{% else %}<span class="idchip">CVE pending</span>{% endif %}
+        {% if page.ghsa %}<span class="idchip">{{ page.ghsa }}</span>{% endif %}
+        {% include sev.html level=page.severity cvss=page.cvss %}
+      </div>
+      <dl class="meta">
+        <div><dt>Project</dt><dd>{% if page.project_url %}<a href="{{ page.project_url }}">{{ page.project }}</a>{% else %}{{ page.project }}{% endif %}</dd></div>
+        <div><dt>Affected</dt><dd>{{ page.affected | default: "—" }}</dd></div>
+        <div><dt>Fixed in</dt><dd>{{ page.fixed | default: "—" }}</dd></div>
+        <div><dt>Weakness</dt><dd>{{ page.cwe | default: "—" }}</dd></div>
+        <div><dt>Published</dt><dd>{{ page.date | date: "%Y-%m-%d" }}</dd></div>
+      </dl>
+      {% if page.placeholder %}<p class="note">Template post with placeholder text. Copy <code>_templates/writeup.md</code> for real write-ups.</p>{% endif %}
+    </div>
+  </header>
+
+  <nav class="band toc-band" aria-label="On this page">
+    <div class="wrap scroll toc">
+      <a href="#summary">Summary</a><a href="#affected-versions">Affected versions</a><a href="#details">Details</a><a href="#proof-of-concept">Proof of concept</a><a href="#fix">Fix</a><a href="#timeline">Timeline</a><a href="#credits">Credits</a><a href="#references">References</a>
+    </div>
+  </nav>
+
+  <div class="band">
+    <div class="wrap prose">
+      {{ content }}
+
+      {% if page.timeline %}
+      <h2 id="timeline">Timeline</h2>
+      <ol class="tl">
+        {% for e in page.timeline %}
+        <li class="{% if forloop.last %}last{% endif %}"><time>{{ e.date | date: "%Y-%m-%d" }}</time><span>{{ e.event }}</span></li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+
+      <h2 id="credits">Credits</h2>
+      <p>{{ page.credit | default: site.author }}</p>
+
+      {% if page.references %}
+      <h2 id="references">References</h2>
+      <ul class="refs">
+        {% for r in page.references %}<li><a href="{{ r.url }}">{{ r.title }}</a></li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+</article>

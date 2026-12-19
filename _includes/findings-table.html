@@ -1,0 +1,21 @@
+<div class="scroll">
+<table class="ft stack" id="{{ include.id | default: 'ft' }}">
+  <thead><tr><th>Date</th><th>Project</th><th>CVE</th><th>GHSA</th><th>Severity</th><th>Type</th><th>Status</th></tr></thead>
+  <tbody>
+  {% assign rows = site.data.findings | sort: "date" | reverse %}
+  {% for f in rows limit: include.limit %}
+    <tr data-sev="{{ f.severity }}" data-status="{{ f.status }}">
+      <td class="d">{{ f.date | date: "%Y-%m-%d" }}</td>
+      <td class="p">{% if f.post %}<a href="{{ '/posts/' | append: f.post | append: '.html' | relative_url }}">{{ f.project }}</a>{% else %}{{ f.project }}{% endif %}</td>
+      <td class="id">{% if f.cve != "" and f.cve %}{{ f.cve }}{% else %}<span class="pend">Pending</span>{% endif %}</td>
+      <td class="id">{% if f.ghsa != "" and f.ghsa %}{{ f.ghsa }}{% else %}<span class="pend">—</span>{% endif %}</td>
+      <td>{% include sev.html level=f.severity cvss=f.cvss %}</td>
+      <td>{{ f.type }}</td>
+      <td>{% include status.html s=f.status %}</td>
+    </tr>
+  {% else %}
+    <tr class="none"><td colspan="7">No public findings yet. Entries appear here once a fix is released and the issue is disclosed.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>

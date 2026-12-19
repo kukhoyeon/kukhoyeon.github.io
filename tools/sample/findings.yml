@@ -1,0 +1,65 @@
+# One entry per finding. Only add an entry once it is safe to make public
+# (fixed and disclosed, or past the agreed disclosure date).
+#
+# date:      disclosure / advisory date (YYYY-MM-DD)
+# project:   project name
+# url:       project homepage or repository (optional)
+# cve:       CVE ID, or leave empty while pending
+# ghsa:      GitHub advisory ID (optional)
+# severity:  critical | high | medium | low
+# cvss:      score (optional)
+# type:      short bug class, e.g. "Heap buffer overflow"
+# status:    reported | fixed | published
+# post:      write-up slug in _posts (optional), e.g. example-writeup
+# example:   true only for placeholder rows; delete these rows before going live
+
+- date: 2026-01-20
+  project: Example project A
+  cve: CVE-0000-00001
+  ghsa: GHSA-xxxx-xxxx-xxxx
+  severity: high
+  cvss: 7.5
+  type: Heap buffer overflow
+  status: published
+  post: example-writeup
+  example: true
+
+- date: 2026-01-12
+  project: Example project B
+  cve: ""
+  ghsa: GHSA-xxxx-xxxx-xxxx
+  severity: critical
+  cvss: 9.1
+  type: Authentication bypass
+  status: fixed
+  example: true
+
+- date: 2026-01-05
+  project: Example project C
+  cve: CVE-0000-00002
+  ghsa: ""
+  severity: medium
+  cvss: 5.3
+  type: Path traversal
+  status: published
+  example: true
+
+- date: 2025-12-28
+  project: Example project D
+  cve: ""
+  ghsa: ""
+  severity: low
+  cvss: 3.1
+  type: Information disclosure
+  status: reported
+  example: true
+
+- date: 2025-12-15
+  project: Example project E
+  cve: ""
+  ghsa: GHSA-xxxx-xxxx-xxxx
+  severity: high
+  cvss: 8.1
+  type: NULL pointer dereference
+  status: fixed
+  example: true

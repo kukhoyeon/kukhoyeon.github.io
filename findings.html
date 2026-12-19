@@ -1,0 +1,38 @@
+---
+layout: default
+title: Findings
+---
+<section class="band head">
+  <div class="wrap">
+    <h1>Findings</h1>
+    <p class="lead">Every vulnerability I have reported that is safe to list. Unfixed issues stay off this page until they are disclosed.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    {% include example-note.html %}
+    {% if site.data.findings.size > 0 %}<div class="filters" role="group" aria-label="Filter findings">
+      <label class="search"><span class="sr">Search</span><input id="f-q" type="search" placeholder="Search project, CVE or type" autocomplete="off"></label>
+      <div class="chips" id="f-sev">
+        <button type="button" class="chip on" data-v="">All</button>
+        <button type="button" class="chip" data-v="critical">Critical</button>
+        <button type="button" class="chip" data-v="high">High</button>
+        <button type="button" class="chip" data-v="medium">Medium</button>
+        <button type="button" class="chip" data-v="low">Low</button>
+      </div>
+      <div class="chips" id="f-st">
+        <button type="button" class="chip on" data-v="">Any status</button>
+        <button type="button" class="chip" data-v="published">Published</button>
+        <button type="button" class="chip" data-v="fixed">Fixed</button>
+        <button type="button" class="chip" data-v="reported">Reported</button>
+      </div>
+    </div>{% endif %}
+    {% include findings-table.html id="ft" %}
+    <p class="empty" id="f-none" hidden>No findings match these filters.</p>
+    <dl class="legend">
+      <div><dt>{% include status.html s="reported" %}</dt><dd>Sent to the maintainers, fix not yet released.</dd></div>
+      <div><dt>{% include status.html s="fixed" %}</dt><dd>Fix released, advisory or write-up still to come.</dd></div>
+      <div><dt>{% include status.html s="published" %}</dt><dd>Advisory is public and a write-up may be linked.</dd></div>
+    </dl>
+  </div>
+</section>
